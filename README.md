@@ -1,12 +1,12 @@
 ![ai-labelme.png](docs/ai-labelme.png)
 # AI-Labelme
 
-**AI-Labelme** 是一个面向 AI 数据生产的一站式 Web 智能标注平台，覆盖从数据导入、人工标注、AI 辅助到结果导出的完整闭环，支持图片与视频两类场景下的
-9 种标注任务：图片目标标注、图片分类、图片 VQA、图片 JEV，以及视频目标标注、视频分段、视频 VQA、视频 JEV、视频分段 JEV。
+**AI-Labelme** 是一个面向AI数据生产的一站式 Web 智能标注平台，覆盖从数据导入、人工标注、AI辅助到结果导出的完整闭环，支持图片与视频两类场景下的
+9种标注任务：图片目标标注、图片分类、图片VQA、图片JEV，以及视频目标标注、视频分段、视频VQA、视频JEV、视频分段JEV。
 
 **AI-Labelme** 以「AI + 人工」协同为核心：集成 **SAM2 / SAM3** 实现正/负样本交互式分割与视频目标跟踪，大幅减少手工描边成本；接入
 **DeepSeek / Qwen/ Kimi** 等多模态大模型，支持整图与目标区域问答的自动作答；针对 **System One 决策模型**，提供 JEV
-软标签（是非题nou）、单选题choice、打分题score）标注能力。同时内置多人协作与任务分配、类别模板管理、Labelme / VQA / JEV
+软标签（是非题noul、单选题choice、打分题score）标注能力。同时内置多人协作与任务分配、类别模板管理、Labelme / VQA / JEV
 多格式导入导出、未保存数据保护等工程化能力，帮助团队高效、可靠地完成标注生产。
 
 - GitCode [AI-Labelme](https://gitcode.com/PKing/AI-Labelme.git)

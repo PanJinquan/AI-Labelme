@@ -108,7 +108,6 @@ docker compose logs -f frontend
 |--------------|-------------------------------|
 | 前端页面     | `http://<服务器IP>:4000`      |
 | 后端 API     | `http://<服务器IP>:3000`      |
-| Swagger 文档 | `http://<服务器IP>:3000/docs` |
 
 > 视频 H.265 转码依赖系统中的 `ffmpeg` / `ffprobe`，请确保运行环境已安装。
 

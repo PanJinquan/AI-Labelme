@@ -139,7 +139,6 @@ npm run dev
 |--------------|------------------------------|
 | 前端页面     | `http://localhost:4000`      |
 | 后端 API     | `http://localhost:3000`      |
-| Swagger 文档 | `http://localhost:3000/docs` |
 
 ### (3) AI 辅助标注模型
 

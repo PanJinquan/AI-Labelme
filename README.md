@@ -1,0 +1,153 @@
+# AI-Labelme
+
+**AI-Labelme** 是一个基于 Web 的智能数据标注平台，支持图片 / 视频的目标标注、视觉问答（VQA）、图片分类与JEV数据标注(System One决策模型)，并集成
+SAM（Segment Anything Model）实现AI辅助标注和视频目标跟踪，大幅提升标注效率。
+
+- GitCode [AI-Labelme](https://gitcode.com/PKing/AI-Labelme.git)
+- GitHub  [AI-Labelme](https://github.com/PanJinquan/AI-Labelme.git)
+
+
+![sample.jpg](docs/sample.jpg)
+
+- [操作手册](docs/操作手册.md)
+- [部署文档](docs/部署文档.md)
+
+---
+
+## 1. 功能特点
+
+- **标注任务**：支持 9 种任务类型
+    - 图片：`图片VQA标注`、`图片目标标注`、`图片分类标注`、`图片JEV标注`
+    - 视频：`视频VQA标注`、`视频目标标注`、`视频分段标注`、`视频JEV标注`、`视频分段JEV`
+- **辅助标注**：集成 SAM2/SAM3 模型，支持左键正样本 / 右键负样本交互式分割，自动预测目标轮廓（多边形）或矩形框
+- **目标跟踪**：基于 SAM3 模型的视频目标跟踪，自动追踪目标在后续帧中的位置
+- **视觉问答**：支持整图问答和目标区域问答，集成千问多模态大模型 / Qwen-VL / Kimi 等 AI 模型自动生成答案，支持图片问答和视频（抽帧）问答
+- **JEV标注**：支持System One决策模型数据标注：非题（noul）、单选题（choice）、打分题（score）三种题型，支持概率软标签与JEV模板一键导入
+- **标注工具**：矩形框、多边形、多线段，支持顶点拖拽、Shift 分割多边形、边上插入顶点、Backspace 删除顶点等编辑操作
+- **类别管理**：支持类别模板导入/导出，类别显示/隐藏、颜色和线宽自定义
+- **图片分类**：单类别 / 多类别切换，支持相册模式按页批量快速分类
+- **面板布局**：左右面板与底部操作栏均可折叠，可拖动分隔条调整右侧问答 / JEV 面板宽度
+- **视频转码**：上传视频时自动检测编码，H.265/HEVC 视频可一键转码为 H.264 后上传，保证浏览器正常播放
+- **数据保护**：编辑后自动追踪未保存状态，刷新 / 关闭页面前提示保存，避免标注数据丢失
+- **多人协作**：支持管理员与普通用户角色，任务分配与成员管理
+- **导入导出**：支持 VQA、Labelme、JEV 三种格式的导入导出，支持 ZIP 打包导出、图片分类按类分组、视频分段导出分割视频
+
+### 演示视频
+
+![视频跟踪目标标注.gif](docs/tutorial/视频跟踪目标标注.gif)
+
+![AI辅助标注.gif](docs/tutorial/开启AI辅助标注.gif)
+
+![轮廓手动精修.gif](docs/tutorial/轮廓手动精修.gif)
+
+![VQA辅助标注.gif](docs/tutorial/VQA辅助标注.gif)
+---
+
+## 2. 技术栈
+
+| 模块 | 技术                                                       |
+|------|------------------------------------------------------------|
+| 前端 | Vue 3、Vite 5、Element Plus、Pinia、Vue Router、Axios      |
+| 后端 | Python 3.10+、FastAPI、Uvicorn、SQLite                     |
+| AI   | SAM2 / SAM3（ONNX Runtime）、Qwen-VL / Kimi 等视觉问答模型 |
+| 部署 | Docker Compose、Nginx                                      |
+
+---
+
+## 3. 项目结构
+
+```
+AI-Labelme/
+├── docker-compose.yml          # Docker Compose 编排文件
+├── backend/                    # 后端代码（FastAPI）
+│   ├── main.py                 # 服务入口，默认端口 3000
+│   ├── requirements.txt        # Python 依赖
+│   ├── Dockerfile              # 后端镜像构建文件
+│   ├── routers/                # 接口路由（任务、标注、AI、SAM 等）
+│   ├── middleware/             # 鉴权中间件
+│   └── data/                   # 数据库、上传文件、模型（按需下载）
+├── frontend/                   # 前端代码（Vue 3）
+│   ├── src/                    # 页面、组件、接口封装
+│   ├── Dockerfile              # 前端多阶段构建
+│   ├── nginx.conf              # 独立部署 Nginx 配置
+│   └── nginx-docker.conf       # Docker 环境 Nginx 配置
+└── docs/                       # 操作手册、部署文档、演示视频
+```
+
+---
+
+## 4. 部署方法
+
+- 默认账号：管理员 `admin/admin`，普通用户 `user/user`，也可以自行注册
+- 重置密码：管理员重置他人密码时，默认重置为 `123456`
+
+### (1) 方式1：Docker 部署（推荐）
+
+适用于服务器部署，前后端容器化运行，后端支持 GPU。
+
+```bash
+# 在项目根目录执行
+docker compose down --remove-orphans # 停止并删除当前定义的容器
+docker compose up -d --build         # -d 后台运行，--build 强制重新构建镜像
+
+# 查看服务状态
+docker compose ps
+# 查看后端/前端日志
+docker compose logs -f backend
+docker compose logs -f frontend
+```
+
+| 服务         | 地址                          |
+|--------------|-------------------------------|
+| 前端页面     | `http://<服务器IP>:4000`      |
+| 后端 API     | `http://<服务器IP>:3000`      |
+| Swagger 文档 | `http://<服务器IP>:3000/docs` |
+
+> 视频 H.265 转码依赖系统中的 `ffmpeg` / `ffprobe`，请确保运行环境已安装。
+
+### (2) 方式2：本地开发部署
+
+适用于本地开发测试。
+
+**后端**
+
+```bash
+cd backend
+pip install -r requirements.txt
+python main.py
+# 服务运行在 http://localhost:3000，接口文档 http://localhost:3000/docs
+```
+
+**前端**
+
+```bash
+cd frontend
+npm install
+npm run dev
+# 开发服务器运行在 http://localhost:4000
+```
+
+前端通过 Vite 代理访问后端，默认代理目标为 `http://0.0.0.0:3000`，可在 `frontend/vite.config.js` 中修改。
+
+| 服务         | 地址                         |
+|--------------|------------------------------|
+| 前端页面     | `http://localhost:4000`      |
+| 后端 API     | `http://localhost:3000`      |
+| Swagger 文档 | `http://localhost:3000/docs` |
+
+### (3) AI 辅助标注模型
+
+模型需自行下载后放入 `backend/data/models` 目录，详见 [模型说明](backend/data/README.md)。
+
+| 模型               | 大小   |
+|--------------------|--------|
+| sam_hq_vit_b       | 337.3M |
+| sam2.1_hiera_large | 807.4M |
+| sam3               | 3.44GB |
+
+---
+
+## 5. 咨询联系
+
+- 邮箱：390737991@qq.com
+- 作者：PKing

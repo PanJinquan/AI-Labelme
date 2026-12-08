@@ -1,0 +1,49 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: ai-labelme-backend:latest
+    container_name: ai-labelme-backend
+    ports:
+      - "3000:3000"
+    volumes:
+      # 挂载后端代码到容器中，避免镜像体积过大
+      - ./backend:/app
+      # 挂载模型文件（如有需要，将模型放到 backend/data/models/ 目录下）
+      # - /path/to/models:/app/data/models
+    environment:
+      - PORT=3000
+      - HOST=0.0.0.0
+      - JWT_SECRET=vqa_label_secret_key_2024
+      - DEVICE=auto
+      - USE_HALF=1
+      - CORS_ALLOW_ORIGIN=*
+    restart: unless-stopped
+    networks:
+      - ai-labelme-net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: ai-labelme-frontend:latest
+    container_name: ai-labelme-frontend
+    ports:
+      - "4000:80"
+    volumes:
+      # 挂载 docker 环境的 nginx 配置，覆盖镜像内置配置
+      - ./frontend/nginx-docker.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - ai-labelme-net
+
+networks:
+  ai-labelme-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.0.0/16
+          gateway: 172.30.0.1

@@ -1,0 +1,15 @@
+fastapi==0.128.8
+uvicorn==0.38.0
+python-jose[cryptography]==3.3.0
+python-multipart==0.0.9
+python-dotenv==1.0.1
+openai==1.35.0
+bcrypt==5.0.0
+onnxruntime-gpu==1.23.2
+onnx-simplifier==0.4.36
+pyyaml>=6.0
+Pillow>=10.0.0
+transformers==5.10.2
+accelerate==1.13.0
+pybaseutils==2.4.33
+psutil==7.1.3

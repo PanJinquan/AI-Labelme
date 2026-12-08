@@ -1,5 +1,4 @@
 ![ai-labelme.png](docs/ai-labelme.png)
-
 # AI-Labelme
 
 **AI-Labelme** 是一个面向 AI 数据生产的一站式 Web 智能标注平台，覆盖从数据导入、人工标注、AI 辅助到结果导出的完整闭环，支持图片与视频两类场景下的

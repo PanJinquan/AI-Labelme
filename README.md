@@ -6,8 +6,7 @@
 
 **AI-Labelme** 以「AI + 人工」协同为核心：集成 **SAM2 / SAM3** 实现正/负样本交互式分割与视频目标跟踪，大幅减少手工描边成本；接入
 **DeepSeek / Qwen/ Kimi** 等多模态大模型，支持整图与目标区域问答的自动作答；针对 **System One 决策模型**，提供 JEV
-软标签（是非题noul、单选题choice、打分题score）标注能力。同时内置多人协作与任务分配、类别模板管理、Labelme / VQA / JEV
-多格式导入导出、未保存数据保护等工程化能力，帮助团队高效、可靠地完成标注生产。
+软标签（是非题noul、单选题choice、打分题score）标注能力。同时内置多人协作与任务分配、类别模板管理、Labelme/VQA/JEV多格式导入导出、未保存数据保护等工程化能力，帮助团队高效、可靠地完成标注生产。
 
 - GitCode [AI-Labelme](https://gitcode.com/PKing/AI-Labelme.git)
 - GitHub  [AI-Labelme](https://github.com/PanJinquan/AI-Labelme.git)

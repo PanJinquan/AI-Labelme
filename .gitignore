@@ -3,6 +3,7 @@
 # git commit -m 'update .gitignore'
 backend/.fuse*
 frontend/.fuse*
+docs/.fuse*
 node_modules/
 backend/data/sqlite/
 frontend/node_modules/

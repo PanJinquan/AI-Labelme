@@ -1,4 +1,5 @@
 ![ai-labelme.png](docs/ai-labelme.png)
+
 # AI-Labelme
 
 **AI-Labelme** 是一个面向AI数据生产的一站式 Web 智能标注平台，覆盖从数据导入、人工标注、AI辅助到结果导出的完整闭环，支持图片与视频两类场景下的
@@ -11,7 +12,7 @@
 - GitCode [AI-Labelme](https://gitcode.com/PKing/AI-Labelme.git)
 - GitHub  [AI-Labelme](https://github.com/PanJinquan/AI-Labelme.git)
 
-![sample.jpg](docs/sample.jpg)
+![project.png](docs/project.png)
 
 - [操作手册](docs/操作手册.md)
 - [部署文档](docs/部署文档.md)
@@ -19,6 +20,8 @@
 ---
 
 ## 1. 功能特点
+
+![sample.jpg](docs/sample.jpg)
 
 - **标注任务**：支持 9 种任务类型
     - 图片：`图片VQA标注`、`图片目标标注`、`图片分类标注`、`图片JEV标注`

@@ -2,6 +2,9 @@
 
 # AI-Labelme
 
+> 开源不易，麻烦给个**Star**
+
+
 **AI-Labelme** 是一款开源免费的、面向AI数据生产的一站式Web智能标注平台，覆盖从数据导入、人工标注、AI辅助到结果导出的完整闭环，支持图片与视频两类场景下的
 9种标注任务：图片目标标注、图片分类、图片VQA、图片JEV，以及视频目标标注、视频分段、视频VQA、视频JEV、视频分段JEV。
 
@@ -9,8 +12,9 @@
 **DeepSeek / Qwen/ Kimi** 等多模态大模型，支持整图与目标区域问答的自动作答；针对 **System One 决策模型**，提供 JEV
 软标签（是非题noul、单选题choice、打分题score）标注能力。同时内置多人协作与任务分配、类别模板管理、Labelme/VQA/JEV多格式导入导出、未保存数据保护等工程化能力，帮助团队高效、可靠地完成标注生产。
 
-- GitCode [AI-Labelme](https://gitcode.com/PKing/AI-Labelme.git)
-- GitHub  [AI-Labelme](https://github.com/PanJinquan/AI-Labelme.git)
+> GitCode [AI-Labelme](https://gitcode.com/PKing/AI-Labelme.git)
+> 
+> GitHub  [AI-Labelme](https://github.com/PanJinquan/AI-Labelme.git)
 
 ![project.png](docs/project.png)
 

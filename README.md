@@ -13,8 +13,8 @@
 软标签（是非题noul、单选题choice、打分题score）标注能力。同时内置多人协作与任务分配、类别模板管理、Labelme/VQA/JEV多格式导入导出、未保存数据保护等工程化能力，帮助团队高效、可靠地完成标注生产。
 
 > GitHub  [AI-Labelme](https://github.com/PanJinquan/AI-Labelme.git)
-> 
-> GitCode [AI-Labelme](https://gitcode.com/PKing/AI-Labelme.git)
+
+
 
 
 ![project.png](docs/project.png)

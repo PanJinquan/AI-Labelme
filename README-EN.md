@@ -6,8 +6,8 @@
 
 At its core, **AI-Labelme** follows an "AI + human" collaboration model: it integrates **SAM2 / SAM3** for interactive segmentation with positive/negative sample points and video object tracking, greatly reducing the cost of manual contour drawing; it connects to multimodal large models such as **DeepSeek / Qwen / Kimi** to automatically answer whole-image and target-region questions; and for the **System One decision model**, it provides JEV soft-label annotation capabilities (noul yes/no, choice single-choice, and score question types). It also includes engineering capabilities such as multi-user collaboration and task assignment, category template management, multi-format import/export (Labelme / VQA / JEV), and unsaved-data protection, helping teams complete annotation production efficiently and reliably.
 
-- GitCode [AI-Labelme](https://gitcode.com/PKing/AI-Labelme.git)
-- GitHub  [AI-Labelme](https://github.com/PanJinquan/AI-Labelme.git)
+> GitHub  [AI-Labelme](https://github.com/PanJinquan/AI-Labelme.git)
+
 
 ![project.png](docs/project.png)
 

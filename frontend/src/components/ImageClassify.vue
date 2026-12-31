@@ -192,7 +192,9 @@
     <div class="view-layout" :style="viewGridColumnsStyle">
       <aside class="view-panel-base" :class="{ 'panel-collapsed': leftPanelCollapsed }">
         <button class="panel-toggle-btn panel-toggle-left" @click="leftPanelCollapsed = !leftPanelCollapsed" :title="leftPanelCollapsed ? '展开左面板' : '折叠左面板'">
-          {{ leftPanelCollapsed ? '▶' : '◀' }}
+          <svg class="panel-toggle-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="15 5 8 12 15 19" />
+          </svg>
         </button>
         <div class="panel-content" v-show="!leftPanelCollapsed">
           <section class="panel-section panel-section-fill">
@@ -386,30 +388,25 @@
       </div>
     </Teleport>
 
-    <footer class="view-footer" :class="{ 'footer-collapsed': footerCollapsed }">
-      <button class="footer-toggle-btn" @click="footerCollapsed = !footerCollapsed" :title="footerCollapsed ? '展开底部栏' : '折叠底部栏'">
-        {{ footerCollapsed ? '▲' : '▼' }}
-      </button>
-      <div class="footer-content" v-show="!footerCollapsed">
-        <div class="view-footer-actions">
-          <el-button class="footer-button footer-action" @click="goToSingleMode">
-            🖼 单图模式(Q)
-          </el-button>
-          <el-button class="footer-button footer-action" :disabled="selectedIds.size === 0" @click="handleComplete">
-            √ 完成(F)
-          </el-button>
-          <el-button class="footer-button footer-action" :disabled="selectedIds.size === 0" @click="openEditLabelDialog">
-            ✎ 修改(E)
-          </el-button>
-          <el-button class="footer-button footer-action" :disabled="selectedIds.size === 0" @click="handleClearLabels">
-            🗑 清除(Del)
-          </el-button>
-          <el-button class="footer-button footer-action" :disabled="selectedIds.size === 0" @click="handleDeleteSelected">
-            🗑 删图(Ctrl+Del)
-          </el-button>
-          <div class="footer-right">
-            {{ selectedCategoryName ? `当前类别: ${selectedCategoryName}` : '请选择一个标注类别' }}
-          </div>
+    <footer class="view-footer">
+      <div class="view-footer-actions">
+        <el-button class="footer-button footer-action" @click="goToSingleMode">
+          🖼 单图模式(Q)
+        </el-button>
+        <el-button class="footer-button footer-action" :disabled="selectedIds.size === 0" @click="handleComplete">
+          √ 完成(F)
+        </el-button>
+        <el-button class="footer-button footer-action" :disabled="selectedIds.size === 0" @click="openEditLabelDialog">
+          ✎ 修改(E)
+        </el-button>
+        <el-button class="footer-button footer-action" :disabled="selectedIds.size === 0" @click="handleClearLabels">
+          🗑 清除(Del)
+        </el-button>
+        <el-button class="footer-button footer-action" :disabled="selectedIds.size === 0" @click="handleDeleteSelected">
+          🗑 删图(Ctrl+Del)
+        </el-button>
+        <div class="footer-right">
+          {{ selectedCategoryName ? `当前类别: ${selectedCategoryName}` : '请选择一个标注类别' }}
         </div>
       </div>
     </footer>
@@ -590,7 +587,6 @@ const pageInput = ref(1)
 const albumColumns = ref(props.initialColumns)
 const albumRows = ref(props.initialRows)
 const leftPanelCollapsed = ref(false)
-const footerCollapsed = ref(false)
 const contextMenuVisible = ref(false)
 const contextMenuPosition = ref({ x: 0, y: 0 })
 const categoryContextMenuVisible = ref(false)
@@ -2309,34 +2305,51 @@ button:focus-visible {
 }
 
 .panel-toggle-btn {
-  width: 16px;
-  height: 32px;
+  width: 18px;
+  height: 40px;
   position: absolute;
   top: 50%;
-  border: none;
+  transform: translateY(-50%);
+  border: 1px solid rgba(0, 0, 0, 0.08);
   cursor: pointer;
-  border-radius: 4px;
-  font-size: 12px;
+  border-radius: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0;
-  color: rgba(75, 75, 75, 0.6);
-  background: transparent;
+  color: #7a808a;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  z-index: 5;
 }
 
 .panel-toggle-btn:hover {
-  background: #666666;
+  background: #4bb26b;
+  border-color: #4bb26b;
   color: #fff;
+  box-shadow: 0 2px 8px rgba(75, 178, 107, 0.35);
+}
+
+.panel-toggle-icon {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s ease;
 }
 
 .panel-toggle-left {
-  right: 4px;
+  right: 0px;
 }
 
 .panel-collapsed {
   position: relative;
   overflow: hidden;
+  padding: 2px;
 }
 
 .panel-collapsed .panel-content {
@@ -2348,6 +2361,12 @@ button:focus-visible {
   top: auto;
   transform: none;
   margin: auto;
+  width: 100%;
+  box-shadow: none;
+}
+
+.panel-collapsed .panel-toggle-icon {
+  transform: rotate(180deg);
 }
 
 .view-center {
@@ -2558,33 +2577,6 @@ button:focus-visible {
   padding: 4px;
 }
 
-.footer-toggle-btn {
-  position: absolute;
-  top: -8px;
-  left: 50%;
-  width: 32px;
-  height: 16px;
-  font-size: 16px;
-  border: none;
-  border-radius: 4px;
-  color: rgba(75, 75, 75, 0.6);
-  background: transparent;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  transform: translateX(-50%);
-}
-
-.footer-toggle-btn:hover {
-  background: #666666;
-  color: #fff;
-}
-
-.footer-content {
-  padding: 0;
-}
-
 .view-footer-actions {
   display: flex;
   align-items: center;
@@ -2749,16 +2741,6 @@ button:focus-visible {
 .import-tpl-count {
   color: #888888;
   margin-left: 6px;
-}
-
-.footer-collapsed {
-  top: -2px;
-  padding: 0px 0px !important;
-  position: relative;
-}
-
-.footer-collapsed .footer-content {
-  display: none;
 }
 
 @media (max-width: 1200px) {

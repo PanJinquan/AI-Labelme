@@ -386,30 +386,25 @@
       </div>
     </Teleport>
 
-    <footer class="view-footer" :class="{ 'footer-collapsed': footerCollapsed }">
-      <button class="footer-toggle-btn" @click="footerCollapsed = !footerCollapsed" :title="footerCollapsed ? '展开底部栏' : '折叠底部栏'">
-        {{ footerCollapsed ? '▲' : '▼' }}
-      </button>
-      <div class="footer-content" v-show="!footerCollapsed">
-        <div class="view-footer-actions">
-          <el-button class="footer-button footer-action" @click="goToSingleMode">
-            🖼 单图模式(Q)
-          </el-button>
-          <el-button class="footer-button footer-action" :disabled="selectedIds.size === 0" @click="handleComplete">
-            √ 完成(F)
-          </el-button>
-          <el-button class="footer-button footer-action" :disabled="selectedIds.size === 0" @click="openEditLabelDialog">
-            ✎ 修改(E)
-          </el-button>
-          <el-button class="footer-button footer-action" :disabled="selectedIds.size === 0" @click="handleClearLabels">
-            🗑 清除(Del)
-          </el-button>
-          <el-button class="footer-button footer-action" :disabled="selectedIds.size === 0" @click="handleDeleteSelected">
-            🗑 删图(Ctrl+Del)
-          </el-button>
-          <div class="footer-right">
-            {{ selectedCategoryName ? `当前类别: ${selectedCategoryName}` : '请选择一个标注类别' }}
-          </div>
+    <footer class="view-footer">
+      <div class="view-footer-actions">
+        <el-button class="footer-button footer-action" @click="goToSingleMode">
+          🖼 单图模式(Q)
+        </el-button>
+        <el-button class="footer-button footer-action" :disabled="selectedIds.size === 0" @click="handleComplete">
+          √ 完成(F)
+        </el-button>
+        <el-button class="footer-button footer-action" :disabled="selectedIds.size === 0" @click="openEditLabelDialog">
+          ✎ 修改(E)
+        </el-button>
+        <el-button class="footer-button footer-action" :disabled="selectedIds.size === 0" @click="handleClearLabels">
+          🗑 清除(Del)
+        </el-button>
+        <el-button class="footer-button footer-action" :disabled="selectedIds.size === 0" @click="handleDeleteSelected">
+          🗑 删图(Ctrl+Del)
+        </el-button>
+        <div class="footer-right">
+          {{ selectedCategoryName ? `当前类别: ${selectedCategoryName}` : '请选择一个标注类别' }}
         </div>
       </div>
     </footer>
@@ -590,7 +585,6 @@ const pageInput = ref(1)
 const albumColumns = ref(props.initialColumns)
 const albumRows = ref(props.initialRows)
 const leftPanelCollapsed = ref(false)
-const footerCollapsed = ref(false)
 const contextMenuVisible = ref(false)
 const contextMenuPosition = ref({ x: 0, y: 0 })
 const categoryContextMenuVisible = ref(false)
@@ -2558,33 +2552,6 @@ button:focus-visible {
   padding: 4px;
 }
 
-.footer-toggle-btn {
-  position: absolute;
-  top: -8px;
-  left: 50%;
-  width: 32px;
-  height: 16px;
-  font-size: 16px;
-  border: none;
-  border-radius: 4px;
-  color: rgba(75, 75, 75, 0.6);
-  background: transparent;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  transform: translateX(-50%);
-}
-
-.footer-toggle-btn:hover {
-  background: #666666;
-  color: #fff;
-}
-
-.footer-content {
-  padding: 0;
-}
-
 .view-footer-actions {
   display: flex;
   align-items: center;
@@ -2749,16 +2716,6 @@ button:focus-visible {
 .import-tpl-count {
   color: #888888;
   margin-left: 6px;
-}
-
-.footer-collapsed {
-  top: -2px;
-  padding: 0px 0px !important;
-  position: relative;
-}
-
-.footer-collapsed .footer-content {
-  display: none;
 }
 
 @media (max-width: 1200px) {

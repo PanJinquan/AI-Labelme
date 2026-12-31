@@ -556,11 +556,7 @@
       </aside>
     </div>
     <!-- 底部栏操作栏按钮 -->
-    <footer class="view-footer" :class="{ 'footer-collapsed': footerCollapsed }">
-      <button class="footer-toggle-btn" @click="footerCollapsed = !footerCollapsed" :title="footerCollapsed ? '展开底部栏' : '折叠底部栏'">
-        {{ footerCollapsed ? '▲' : '▼' }}
-      </button>
-      <div class="footer-content" v-show="!footerCollapsed">
+    <footer class="view-footer">
       <div class="view-footer-actions">
         <!-- AI辅助标注 -->
         <div v-if="canUseAi && !albumMode" class="footer-ai-switch" @click="onAiButtonClick" :title="aiMode ? '退出AI辅助模式' : '进入AI辅助模式'">
@@ -726,7 +722,6 @@
         <div class="footer-right">
           {{ currentItem?.name || '' }}
         </div>
-      </div>
       </div>
     </footer>
 
@@ -1635,7 +1630,7 @@ const {
   currentTool, scale, offsetX, offsetY,
   selectedRegionIndex, multiSelectedIndices, regionClipboard,
   interactionMode,
-  leftPanelCollapsed, rightPanelCollapsed, footerCollapsed,
+  leftPanelCollapsed, rightPanelCollapsed,
   saving, isNavigating,
   qaPanelRef, canvasRef, videoDetPlayerRef
 } = core
@@ -3970,38 +3965,6 @@ button:focus-visible {
   top: auto;
   transform: none;
   margin: auto;
-}
-
-.footer-toggle-btn {
-  position: absolute;
-  top: -8px;
-  left: 50%;
-  width: 32px;
-  height: 16px;
-  font-size: 16px;
-  border: none;
-  border-radius: 4px;
-  color: rgba(75, 75, 75, 0.6);
-  background: transparent;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-}
-
-.footer-toggle-btn:hover {
-  background: #666666;
-  color: #fff;
-}
-
-.footer-collapsed {
-  top: -2px;
-  padding: 0px 0px !important;
-  position: relative;
-}
-
-.footer-collapsed .footer-content {
-  display: none;
 }
 
 .status-chip {

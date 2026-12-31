@@ -105,7 +105,6 @@ export function useAnnotationCore() {
   const interactionMode = ref('draw')
   const leftPanelCollapsed = ref(false)
   const rightPanelCollapsed = ref(false)
-  const footerCollapsed = ref(false)
   const saving = ref(false)
 
   const gridColumnsStyle = computed(() => ({
@@ -469,7 +468,7 @@ export function useAnnotationCore() {
     currentTool, scale, offsetX, offsetY,
     selectedRegionIndex, multiSelectedIndices, regionClipboard,
     interactionMode,
-    leftPanelCollapsed, rightPanelCollapsed, footerCollapsed,
+    leftPanelCollapsed, rightPanelCollapsed,
     saving, isNavigating,
     gridColumnsStyle,
     // Template refs

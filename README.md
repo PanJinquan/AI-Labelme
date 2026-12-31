@@ -2,7 +2,7 @@
 
 # AI-Labelme
 
-> 开源不易，麻烦给个**Star**
+> 开源不易，麻烦给个 **Star**
 
 
 **AI-Labelme** 是一款开源免费的、面向AI数据生产的一站式Web智能标注平台，覆盖从数据导入、人工标注、AI辅助到结果导出的完整闭环，支持图片与视频两类场景下的
@@ -14,13 +14,12 @@
 
 > GitHub  [AI-Labelme](https://github.com/PanJinquan/AI-Labelme.git)
 
-
-
-
 ![project.png](docs/project.png)
 
 - [操作手册](docs/操作手册.md)
 - [部署文档](docs/部署文档.md)
+- 使用教程，可关注公众号和视频号`AILabelme`集合
+![sample.jpg](docs/wechat.png)
 
 ---
 

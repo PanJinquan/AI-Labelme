@@ -76,7 +76,9 @@
     <div class="view-left" :style="viewGridColumnsStyle">
       <aside class="view-panel-base" :class="{ 'panel-collapsed': leftPanelCollapsed }">
         <button class="panel-toggle-btn panel-toggle-left" @click="leftPanelCollapsed = !leftPanelCollapsed" :title="leftPanelCollapsed ? '展开左面板' : '折叠左面板'">
-          {{ leftPanelCollapsed ? '▶' : '◀' }}
+          <svg class="panel-toggle-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="15 5 8 12 15 19" />
+          </svg>
         </button>
         <div class="panel-content" v-show="!leftPanelCollapsed">
         <section v-if="canDraw" class="panel-section">
@@ -516,7 +518,9 @@
 
       <aside v-if="showQuestionPanel" ref="qaAsideRef" class="view-panel-base" :class="{ 'panel-collapsed': rightPanelCollapsed }">
         <button class="panel-toggle-btn panel-toggle-right" @click="rightPanelCollapsed = !rightPanelCollapsed" :title="rightPanelCollapsed ? '展开右面板' : '折叠右面板'">
-          {{ rightPanelCollapsed ? '◀' : '▶' }}
+          <svg class="panel-toggle-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="9 5 16 12 9 19" />
+          </svg>
         </button>
         <div class="panel-content" v-show="!rightPanelCollapsed">
         <section class="panel-section panel-section-fill panel-section--qa">
@@ -3914,33 +3918,49 @@ button:focus-visible {
    ======================================== */
 
 .panel-toggle-btn {
-  width: 16px;
-  height: 32px;
+  width: 18px;
+  height: 40px;
   position: absolute;
   top: 50%;
-  border: none;
+  transform: translateY(-50%);
+  border: 1px solid rgba(0, 0, 0, 0.08);
   cursor: pointer;
-  border-radius: 4px;
-  font-size: 12px;
+  border-radius: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0;
-  color: rgba(75, 75, 75, 0.6);
-  background: transparent;
+  color: #7a808a;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  z-index: 5;
 }
 
 .panel-toggle-btn:hover {
-  background: #666666;
+  background: #4bb26b;
+  border-color: #4bb26b;
   color: #fff;
+  box-shadow: 0 2px 8px rgba(75, 178, 107, 0.35);
+}
+
+.panel-toggle-icon {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s ease;
 }
 
 .panel-toggle-left {
-  right: 4px;
+  right: 0px;
 }
 
 .panel-toggle-right {
-  left: -4px;
+  left: 0px;
 }
 
 .panel-content {
@@ -3954,6 +3974,7 @@ button:focus-visible {
 .panel-collapsed {
   position: relative;
   overflow: hidden;
+  padding: 2px;
 }
 
 .panel-collapsed .panel-content {
@@ -3965,6 +3986,12 @@ button:focus-visible {
   top: auto;
   transform: none;
   margin: auto;
+  width: 100%;
+  box-shadow: none;
+}
+
+.panel-collapsed .panel-toggle-icon {
+  transform: rotate(180deg);
 }
 
 .status-chip {

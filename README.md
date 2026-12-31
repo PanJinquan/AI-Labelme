@@ -2,7 +2,7 @@
 
 # AI-Labelme
 
-> 开源不易，麻烦给个**Star**
+> 开源不易，麻烦给个 **Star**
 
 
 **AI-Labelme** 是一款开源免费的、面向AI数据生产的一站式Web智能标注平台，覆盖从数据导入、人工标注、AI辅助到结果导出的完整闭环，支持图片与视频两类场景下的
@@ -13,21 +13,17 @@
 软标签（是非题noul、单选题choice、打分题score）标注能力。同时内置多人协作与任务分配、类别模板管理、Labelme/VQA/JEV多格式导入导出、未保存数据保护等工程化能力，帮助团队高效、可靠地完成标注生产。
 
 > GitHub  [AI-Labelme](https://github.com/PanJinquan/AI-Labelme.git)
-> 
-> GitCode [AI-Labelme](https://gitcode.com/PKing/AI-Labelme.git)
-
 
 ![project.png](docs/project.png)
 
 - [操作手册](docs/操作手册.md)
 - [部署文档](docs/部署文档.md)
+- 使用教程，可关注公众号和视频号`AILabelme`集合
+![sample.jpg](docs/wechat.png)
 
 ---
 
 ## 1. 功能特点
-
-![sample.jpg](docs/sample.jpg)
-
 - **标注任务**：支持 9 种任务类型
     - 图片：`图片VQA标注`、`图片目标标注`、`图片分类标注`、`图片JEV标注`
     - 视频：`视频VQA标注`、`视频目标标注`、`视频分段标注`、`视频JEV标注`、`视频分段JEV`
@@ -43,6 +39,8 @@
 - **数据保护**：编辑后自动追踪未保存状态，刷新 / 关闭页面前提示保存，避免标注数据丢失
 - **多人协作**：支持管理员与普通用户角色，任务分配与成员管理
 - **导入导出**：支持 VQA、Labelme、JEV 三种格式的导入导出，支持 ZIP 打包导出、图片分类按类分组、视频分段导出分割视频
+![sample.jpg](docs/sample.jpg)
+
 
 ### 演示视频
 
